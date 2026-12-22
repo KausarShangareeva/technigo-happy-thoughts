@@ -11,13 +11,13 @@
 ![React](https://img.shields.io/badge/React-19-FF9A9A?style=flat-square&logo=react&logoColor=white)
 ![Styled Components](https://img.shields.io/badge/Styled%20Components-6-FF9A9A?style=flat-square&logo=styledcomponents&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-6-3A3A3A?style=flat-square&logo=vite&logoColor=white)
-![REST](https://img.shields.io/badge/REST-Own%20API-3A3A3A?style=flat-square)
+![Storage](https://img.shields.io/badge/Storage-In%20your%20browser-3A3A3A?style=flat-square)
 ![Netlify](https://img.shields.io/badge/Netlify-Deployed-FF9A9A?style=flat-square&logo=netlify&logoColor=white)
 
 <br />
 
-> A small social app for **positive messages only**. Write a thought,
-> read what others shared, and send them a heart.
+> A small diary for **positive messages only**. Write a thought,
+> give it a heart, and read it again on a grey day.
 
 <br />
 
@@ -41,8 +41,8 @@
 
 - **📝 Post a thought** — between 5 and 140 characters, with friendly hints
 - **❤️ Like** — a heart that jumps when you click it
-- **✏️ Edit and delete** — change your own thoughts
-- **🔐 Sign-up and login** — for people who want to post
+- **✏️ Edit and delete** — change your thoughts at any time
+- **💾 No account needed** — your thoughts are saved in your browser
 - **⏱️ Time ago** — see when a thought was shared
 - **📱 Responsive** — desktop, tablet and mobile
 
@@ -55,21 +55,21 @@
 | **Frontend** | React 19                                                                                                  |
 | **Styling**  | styled-components 6                                                                                       |
 | **Build**    | Vite 6                                                                                                    |
-| **Backend**  | [Happy Thoughts API](https://github.com/KausarShangareeva/js-project-api-express.js), Express and MongoDB |
-| **Hosting**  | Netlify, Render for the API                                                                               |
+| **Storage**  | `localStorage`                                                                                            |
+| **Hosting**  | Netlify                                                                                                   |
 
 ---
 
 ## 📁 Project Structure
 
 ```
-js-project-happy-thoughts/
+technigo-happy-thoughts/
 ├── src/
-│   ├── App.jsx           # Loads, likes, edits and deletes
+│   ├── App.jsx           # Likes, edits and deletes
 │   ├── Form.jsx          # New thought
-│   ├── Login.jsx         # Sign-up and login
+│   ├── Quote.jsx         # One thought
 │   ├── LikedPost.jsx     # Message about your likes
-│   └── Loading.jsx
+│   └── storage.js        # Saves everything in the browser
 └── public/
 ```
 
@@ -80,8 +80,8 @@ js-project-happy-thoughts/
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/KausarShangareeva/js-project-happy-thoughts.git
-cd js-project-happy-thoughts
+git clone https://github.com/KausarShangareeva/technigo-happy-thoughts.git
+cd technigo-happy-thoughts
 ```
 
 **2. Install dependencies**
@@ -102,10 +102,10 @@ Open **http://localhost:5173**
 
 ## 📝 What I Learned
 
-- Sending and loading data with `fetch`
+- Keeping data in the browser with `localStorage`
 - State and effects with React hooks
 - Animated buttons and helpful form messages
-- Connecting a React app to my own API
+- Building [my own API](https://github.com/KausarShangareeva/technigo-happy-thoughts-api) with sign-up and login for the first version
 
 ---
 

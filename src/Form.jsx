@@ -2,9 +2,8 @@ import { useState } from "react";
 import styled from "styled-components";
 import { TooLong } from "./TooLong";
 import { TooShort } from "./TooShort";
-import { RichedLimit } from "./RichedLimit";
+import { MAX, MIN } from "./limits";
 
-const API_URL = "https://js-project-api-express-js.onrender.com";
 
 const StyledForm = styled.form`
   background: var(--bg-form);
@@ -58,54 +57,38 @@ const StyledButton = styled.button`
   }
 `;
 
-export function Form({ setThoughts, user }) {
+export function Form({ onAdd }) {
   const [inputValue, setInputValue] = useState("");
-  const [charCount, setCharCount] = useState(0);
   const [showError, setShowError] = useState(false);
+  const message = inputValue.trim();
+  const charCount = message.length;
 
-  const handleChange = (e) => {
-    setInputValue(e.target.value);
-    setCharCount(e.target.value.length);
-  };
-
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    if (!inputValue) return;
-
-    if (charCount < 10 || charCount > 140) {
+    if (charCount < MIN || charCount > MAX) {
       setShowError(true);
-    } else {
-      setShowError(false);
-      const res = await fetch(`${API_URL}/thoughts`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: user.accessToken,
-        },
-        body: JSON.stringify({ message: inputValue }),
-      });
-      const newThoughtFromAPI = await res.json();
-      setThoughts((prev) => [newThoughtFromAPI, ...prev]);
-      setCharCount(0);
-      setInputValue("");
+      return;
     }
+    onAdd(message);
+    setShowError(false);
+    setInputValue("");
   };
 
   return (
     <StyledForm onSubmit={handleSubmit}>
-      <TitleH1>What's making me happy!</TitleH1>
+      <TitleH1>What’s making me happy?</TitleH1>
       <StyledInput
         type="text"
+        aria-label="Your thought"
         placeholder="Write your thought"
         value={inputValue}
-        onChange={handleChange}
-      ></StyledInput>
+        onChange={(e) => setInputValue(e.target.value)}
+      />
       <p>
-        140 /
-        {charCount > 140 ? <RichedLimit charCount={charCount} /> : charCount}
+        {charCount} / {MAX}
       </p>
-      {showError && charCount > 140 && <TooLong charCount={charCount} />}
-      {showError && charCount < 10 && <TooShort charCount={charCount} />}
+      {showError && charCount > MAX && <TooLong charCount={charCount} />}
+      {showError && charCount < MIN && <TooShort charCount={charCount} />}
       <StyledButton type="submit">Send Happy Thought</StyledButton>
     </StyledForm>
   );

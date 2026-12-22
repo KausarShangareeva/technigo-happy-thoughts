@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { MAX, MIN } from "./limits";
 import styled, { css, keyframes } from "styled-components";
 
 const heartJump = keyframes`
@@ -14,7 +15,7 @@ const LikeButton = styled.button`
   width: 50px;
   border-radius: var(--radius-circle);
   background-color: ${(props) =>
-    props.count >= 1 ? "var(--bg-active)" : "var(--bg-like)"};
+    props.$count >= 1 ? "var(--bg-active)" : "var(--bg-like)"};
   border: none;
   transition: 0.5s ease-out;
   cursor: pointer;
@@ -24,7 +25,7 @@ const LikeButton = styled.button`
   }
 
   ${(props) =>
-    props.animate &&
+    props.$animate &&
     css`
       animation: ${heartJump} 0.5s ease-out;
     `}
@@ -72,11 +73,7 @@ const StyledDiv2 = styled.div`
   display: flex;
   align-items: center;
   gap: 10px;
-`;
-
-const AuthorName = styled.p`
-  font-size: 12px;
-  color: #868e96;
+  white-space: nowrap;
 `;
 
 const ActionButton = styled.button`
@@ -103,12 +100,9 @@ const EditInput = styled.input`
 export function QuoteBox({
   countLikes,
   onLikes,
-  quoteTime,
   quote,
-  getTimeAgo,
+  timeAgo,
   animateHeart,
-  authorName,
-  isOwner,
   onDelete,
   onEdit,
 }) {
@@ -116,24 +110,24 @@ export function QuoteBox({
   const [editValue, setEditValue] = useState(quote);
 
   const handleSave = () => {
-    if (editValue.length >= 5 && editValue.length <= 140) {
-      onEdit(editValue);
+    const message = editValue.trim();
+    if (message.length >= MIN && message.length <= MAX) {
+      onEdit(message);
       setEditing(false);
     }
   };
 
   return (
     <QuoteCard>
-      {authorName && <AuthorName>by {authorName}</AuthorName>}
-
       {editing ? (
         <StyledDiv2 style={{ width: "100%" }}>
           <EditInput
+            aria-label="Edit your thought"
             value={editValue}
             onChange={(e) => setEditValue(e.target.value)}
           />
           <ActionButton onClick={handleSave}>Save</ActionButton>
-          <ActionButton onClick={() => setEditing(false)}>X</ActionButton>
+          <ActionButton onClick={() => setEditing(false)}>Cancel</ActionButton>
         </StyledDiv2>
       ) : (
         <QuoteText>{quote}</QuoteText>
@@ -142,9 +136,11 @@ export function QuoteBox({
       <StyledDiv1>
         <StyledDiv2>
           <LikeButton
-            count={countLikes}
+            $count={countLikes}
+            aria-label="Like"
+            aria-pressed={countLikes > 0}
             onClick={onLikes}
-            animate={animateHeart}
+            $animate={animateHeart}
           >
             💜
           </LikeButton>
@@ -152,13 +148,13 @@ export function QuoteBox({
         </StyledDiv2>
 
         <StyledDiv2>
-          {isOwner && !editing && (
+          {!editing && (
             <>
-              <ActionButton onClick={() => setEditing(true)}>Edit</ActionButton>
+              <ActionButton onClick={() => { setEditValue(quote); setEditing(true); }}>Edit</ActionButton>
               <ActionButton onClick={onDelete}>Delete</ActionButton>
             </>
           )}
-          <p>{getTimeAgo(quoteTime)}</p>
+          <p>{timeAgo}</p>
         </StyledDiv2>
       </StyledDiv1>
     </QuoteCard>
