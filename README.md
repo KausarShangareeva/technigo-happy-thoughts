@@ -1,87 +1,118 @@
+<div align="center">
+
+<br />
+
 # 😻 Happy Thoughts
 
-**Happy Thoughts** is a modern, interactive React app built during Technigo’s JavaScript Bootcamp (December 2025). The project allows users to read, like, and post positive thoughts, featuring dynamic content, interactive buttons, and a responsive design.
+### _Share something that made you happy today_
 
-The live project is available on [Netlify](https://happy-thoughts-2025.netlify.app/)
+<br />
 
----
+![React](https://img.shields.io/badge/React-19-FF9A9A?style=flat-square&logo=react&logoColor=white)
+![Styled Components](https://img.shields.io/badge/Styled%20Components-6-FF9A9A?style=flat-square&logo=styledcomponents&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-6-3A3A3A?style=flat-square&logo=vite&logoColor=white)
+![REST](https://img.shields.io/badge/REST-Own%20API-3A3A3A?style=flat-square)
+![Netlify](https://img.shields.io/badge/Netlify-Deployed-FF9A9A?style=flat-square&logo=netlify&logoColor=white)
 
-## 🔗 Demo
+<br />
 
-Check it out here: [Happy Thoughts Live Demo](https://happy-thoughts-2025.netlify.app/)
+> A small social app for **positive messages only**. Write a thought,
+> read what others shared, and send them a heart.
 
----
+<br />
 
-## 📸 Screenshot
+🌐 **Live demo →** [happy-thoughts-2025.netlify.app](https://happy-thoughts-2025.netlify.app/)
 
-![Happy Thoughts Screenshot](public/happy-thoughts-screen.png)
+<br />
 
----
+🎓 _Built during the **Technigo JavaScript Development Bootcamp**._
 
-## 🚀 Features
+<br />
 
-- 📝 **Post Thoughts:** Users can submit their own happy thoughts.
-- ❤️ **Like Button:** Interactive heart button with animated “jump” effect when clicked.
-- ⏱️ **Time Ago:** Posts display how many seconds, minutes, hours, or days ago they were added.
-- 📦 **Dynamic Content:** Thoughts are fetched from a backend API and updated in real-time.
-- 📱 **Responsive Design:** Works on desktop, tablet, and mobile.
-- 🎨 **Styled Components:** Interactive UI elements like buttons, counters, and lists are fully styled with animations.
-- 😻 **User Feedback:** Friendly messages for users depending on the number of liked posts.
+![Happy Thoughts website](public/happy-thoughts-screen.png)
 
----
+<br />
 
-## 🧰 Tech Stack / What I Built With
-
-- **React.js** for building modular components and managing state
-- **Styled-Components** for dynamic styling, animations, and media queries
-- **JavaScript (ES6+)** for logic, fetching API data, and interactive UI
-- **Fetch API** for retrieving and posting thoughts
-- **Vite** for fast development and bundling
-- **SVG Icons & Lucide** for interactive buttons and UI elements
+</div>
 
 ---
 
-## 🧠 How It Works
+## ✨ Features
 
-1. **Fetch Thoughts:** Data is retrieved from a backend API using `fetch` and `useEffect`.
-2. **Display Posts:** Posts are rendered dynamically with like counts and timestamps.
-3. **Like Functionality:** Users can like posts, triggering animated heart buttons and updating counters.
-4. **Post Submission:** Users can submit new happy thoughts, which are added to the top of the feed.
-5. **Friendly Messages:** Depending on the number of likes, messages update dynamically.
-6. **Responsive Layout:** Uses styled-components and CSS media queries to adapt the UI across devices.
+- **📝 Post a thought** — between 5 and 140 characters, with friendly hints
+- **❤️ Like** — a heart that jumps when you click it
+- **✏️ Edit and delete** — change your own thoughts
+- **🔐 Sign-up and login** — for people who want to post
+- **⏱️ Time ago** — see when a thought was shared
+- **📱 Responsive** — desktop, tablet and mobile
 
 ---
 
-## 📂 File Structure
+## 🧰 Tools & Tech Stack
+
+| Layer        | Tools                                                                                                     |
+| ------------ | --------------------------------------------------------------------------------------------------------- |
+| **Frontend** | React 19                                                                                                  |
+| **Styling**  | styled-components 6                                                                                       |
+| **Build**    | Vite 6                                                                                                    |
+| **Backend**  | [Happy Thoughts API](https://github.com/KausarShangareeva/js-project-api-express.js), Express and MongoDB |
+| **Hosting**  | Netlify, Render for the API                                                                               |
+
+---
+
+## 📁 Project Structure
 
 ```
-📂 src/
-|
-├── App.jsx
-├── Form.jsx
-├──LikedPost.jsx
-├──Loading.jsx
-├──Main.jsx
-├──Quote.jsx
-├──RichedLimit.jsx
-├──TooLong.jsx
-└──TooShort.jsx
-
+js-project-happy-thoughts/
+├── src/
+│   ├── App.jsx           # Loads, likes, edits and deletes
+│   ├── Form.jsx          # New thought
+│   ├── Login.jsx         # Sign-up and login
+│   ├── LikedPost.jsx     # Message about your likes
+│   └── Loading.jsx
+└── public/
 ```
+
+---
+
+## 🚀 Getting Started
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/KausarShangareeva/js-project-happy-thoughts.git
+cd js-project-happy-thoughts
+```
+
+**2. Install dependencies**
+
+```bash
+npm install
+```
+
+**3. Run the dev server**
+
+```bash
+npm run dev
+```
+
+Open **http://localhost:5173**
 
 ---
 
 ## 📝 What I Learned
 
-- Structuring a React project with reusable, interactive components
-- Fetching and displaying dynamic content from an API
-- Implementing **animated buttons** and friendly messages
-- Managing component state with hooks like `useState` and `useEffect`
-- Creating **responsive layouts** with styled-components
-- Handling form input and dynamically updating lists
+- Sending and loading data with `fetch`
+- State and effects with React hooks
+- Animated buttons and helpful form messages
+- Connecting a React app to my own API
 
 ---
 
-## 📄 License
+<div align="center">
 
-This project is free to use for educational purposes.
+<br />
+
+Spread a little joy 😻
+
+</div>
